@@ -4,12 +4,16 @@ using FinanceTrackerAPI.Controllers;
 using FinanceTrackerAPI.DTOs;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
 using Xunit;
+using System.Security.Claims;
 
 namespace FinanceTrackerAPI.Tests;
 
-public class userTests
+public class UserTest
 {
+
+
     [Fact]
     public void GetUsers_Valid_ReturnUsers()
     {
@@ -64,6 +68,7 @@ public class userTests
             .Options;
         var context = new AppDbContext(options);
         var controller = new UserController(context);
+        TestHelpers.SetUser(controller);
         var user = new CreateUserDTO
         {
             Name = "Javies",
@@ -90,6 +95,7 @@ public class userTests
             .Options;
         var context = new AppDbContext(options);
         var controller = new UserController(context);
+        TestHelpers.SetUser(controller);
         var user = new CreateUserDTO
         {
             Name = null,
@@ -109,6 +115,8 @@ public class userTests
             .Options;
         var context = new AppDbContext(options);
         var controller = new UserController(context);
+        TestHelpers.SetUser(controller);
+
         var user = new CreateUserDTO
         {
             Name = "Javies",
@@ -128,6 +136,8 @@ public class userTests
             .Options;
         var context = new AppDbContext(options);
         var controller = new UserController(context);
+        TestHelpers.SetUser(controller);
+
         var user = new CreateUserDTO
         {
             Name = "Javies",
@@ -147,6 +157,8 @@ public class userTests
             .Options;
             var context = new AppDbContext(options);
             var controller = new UserController(context);
+            TestHelpers.SetUser(controller);
+
             var user = new User
             {
             Name = "Javies",
@@ -167,6 +179,8 @@ public class userTests
             .Options;
             var context = new AppDbContext(options);
             var controller = new UserController(context);
+            TestHelpers.SetUser(controller);
+
             var user = new CreateUserDTO
             {
             Name = "Javies",
@@ -186,6 +200,8 @@ public class userTests
             .Options;
             var context = new AppDbContext(options);
             var controller = new UserController(context);
+            TestHelpers.SetUser(controller);
+
             var user = new User
             {
             Name = "Javies",
@@ -207,6 +223,8 @@ public class userTests
             .Options;
             var context = new AppDbContext(options);
             var controller = new UserController(context);
+            TestHelpers.SetUser(controller);
+
             var user = new User
             {
             Name = "Javies",
@@ -228,6 +246,8 @@ public class userTests
             .Options;
             var context = new AppDbContext(options);
             var controller = new UserController(context);
+            TestHelpers.SetUser(controller);
+
             var user = new User
             {
             Name = "Javies",
@@ -254,6 +274,8 @@ public class userTests
             .Options;
             var context = new AppDbContext(options);
             var controller = new UserController(context);
+            TestHelpers.SetUser(controller);
+
             var user = new User
             {
             Name = "Javies",
@@ -271,4 +293,5 @@ public class userTests
             var result = controller.EditUser(3, dto);
             Assert.Equal("javiesjay@gmail.com", context.Users.First().Email);
     }
+
 }

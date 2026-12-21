@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
 
-
 namespace FinanceTrackerAPI.Tests;
 
 public class UnitTest1
@@ -17,6 +16,8 @@ public class UnitTest1
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
         var context = new AppDbContext(options);
+        var controller = new TransactionController(context);
+        TestHelpers.SetUser(controller);
 
         var transaction = new Transaction
         {
@@ -25,10 +26,11 @@ public class UnitTest1
             Category = "Entertainment",
             Type = "expense"
         };
-        context.Transactions.Add(transaction);
-        context.SaveChanges();
+        var result = controller.AddTransaction(transaction);
 
+        Assert.IsType<CreatedAtActionResult>(result);
         Assert.Equal(1, context.Transactions.Count());
+        Assert.Equal(1, context.Transactions.First().UserId);
     }
     [Fact]
     public void AddTransaction_InvalidTransaction_Returns400()
@@ -68,7 +70,7 @@ public class UnitTest1
             Type = "expense"
         };
         var result = controller.AddTransaction(transaction);
-        Assert.IsType<BadRequestResult>(result);
+        Assert.IsType<BadRequestObjectResult>(result);
         Assert.Equal(0, context.Transactions.Count());
     }
 
@@ -81,9 +83,11 @@ public class UnitTest1
         var context = new AppDbContext(options);
 
         var controller = new TransactionController(context);
+        TestHelpers.SetUser(controller);
 
         var transaction = new Transaction
         {
+            UserId = 1,
             Description = "Geoguessr",
             Amount = 41.28m,
             Category = "Entertainment",
@@ -106,8 +110,10 @@ public class UnitTest1
             .Options;
             var context = new AppDbContext(options);
             var controller = new TransactionController(context);
+            TestHelpers.SetUser(controller);
             var transaction = new Transaction
         {
+            UserId = 1,
             Description = "Geoguessr",
             Amount = 41.28m,
             Category = "Entertainment",
@@ -130,8 +136,10 @@ public class UnitTest1
 
             var context = new AppDbContext(options);
             var controller = new TransactionController(context);
+            TestHelpers.SetUser(controller);
             var transaction = new Transaction
             {
+                UserId = 1,
                 Description = "Geoguessr",
                 Amount = 41.28m,
                 Category = "Entertainment",
@@ -153,8 +161,10 @@ public class UnitTest1
 
         var context = new AppDbContext(options);
         var controller = new TransactionController(context);
+        TestHelpers.SetUser(controller);
         var transaction = new Transaction
             {
+                UserId = 1,
                 Description = "Geoguessr",
                 Amount = 41.28m,
                 Category = "Entertainment",
@@ -175,8 +185,10 @@ public class UnitTest1
             .Options;
         var context = new AppDbContext(options);
         var controller = new TransactionController(context);
+        TestHelpers.SetUser(controller);
         var transaction = new Transaction
         {
+            UserId = 1,
             Description = "Geoguessr",
             Amount = 41.28m,
             Category = "Entertainment",
@@ -205,8 +217,10 @@ public class UnitTest1
             .Options;
         var context = new AppDbContext(options);
         var controller = new TransactionController(context);
+        TestHelpers.SetUser(controller);
         var transaction = new Transaction
         {
+            UserId = 1,
             Description = "Geoguessr",
             Amount = 41.28m,
             Category = "Entertainment",
@@ -235,8 +249,11 @@ public class UnitTest1
             .Options;
         var context = new AppDbContext(options);
         var controller = new TransactionController(context);
+        TestHelpers.SetUser(controller);
+    
         var transaction = new Transaction
         {
+            UserId = 1,
             Description = "Geoguessr",
             Amount = 41.28m,
             Category = "Entertainment",

@@ -1,0 +1,17 @@
+cat > .gitignore << 'EOF'
+# build output
+bin/
+obj/
+
+# tests and coverage
+TestResults/
+coveragereport/
+
+# macOS
+.DS_Store
+
+# local secrets and editor files
+appsettings.Development.json
+.vs/
+.vscode/
+EOF

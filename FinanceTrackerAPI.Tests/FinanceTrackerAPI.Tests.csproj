@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\FinanceTrackerAPI\FinanceTrackerAPI\FinanceTrackerAPI.csproj" />
+    <ProjectReference Include="..\src\FinanceTrackerAPI.csproj" />
   </ItemGroup>
 
 </Project>

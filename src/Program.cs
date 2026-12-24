@@ -39,8 +39,12 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseMySql(
 builder.Configuration.GetConnectionString("DefaultConnection"),
 ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("DefaultConnection"))
 ));
-
+builder.Services.AddHttpClient();
 var app = builder.Build();
+
+Console.WriteLine($"Environment: {app.Environment.EnvironmentName}");
+Console.WriteLine($"Key found: {!string.IsNullOrWhiteSpace(builder.Configuration["Gemini:ApiKey"])}");
+
 app.UseExceptionHandler(errorApp =>
 {
     errorApp.Run(async context =>
@@ -61,9 +65,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAll");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
-app.UseCors("AllowAll");
 
 app.Run();

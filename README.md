@@ -219,7 +219,3 @@ dotnet test
 - Add new transaction → id 2 again (duplicate)
 
 **Fix:** Replaced list count with a static `nextId` counter that incremented permanently. Later resolved completely by migrating to MySQL with `AUTO_INCREMENT`.
-
-## Known Limitations
-
-- Single user only — no multi-user support

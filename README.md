@@ -1,5 +1,7 @@
 # Finance Tracker API
 
+[![CI](https://github.com/JaviesCanales/FinanceTrackerAPI/actions/workflows/ci.yml/badge.svg)](https://github.com/JaviesCanales/FinanceTrackerAPI/actions/workflows/ci.yml)
+
 A REST API built with C# and .NET that allows users to track income and expenses. Transactions are stored in a MySQL database and can be created, retrieved, and deleted through HTTP endpoints.
 
 ## Tech Stack
@@ -219,7 +221,3 @@ dotnet test
 - Add new transaction → id 2 again (duplicate)
 
 **Fix:** Replaced list count with a static `nextId` counter that incremented permanently. Later resolved completely by migrating to MySQL with `AUTO_INCREMENT`.
-
-## Known Limitations
-
-- Single user only — no multi-user support
